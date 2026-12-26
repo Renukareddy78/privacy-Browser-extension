@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Browser Agent</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <div class="shield-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">Privacy Browser Agent</h1>
+          <p class="subtitle">Real-Time DOM PII Redaction</p>
+        </div>
+      </div>
+      <!-- Local Processing Guarantee Indicator -->
+      <div class="local-badge" title="All detection and redaction runs 100% on-device inside your browser. No data is sent to external servers.">
+        <span class="pulse-dot"></span>
+        <span class="badge-text">⚡ 100% Local Processing</span>
+      </div>
+    </header>
+
+    <!-- Primary Action Button -->
+    <section class="action-section">
+      <button id="scanBtn" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="scan-icon">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span id="btnText">Scan & Protect</span>
+      </button>
+    </section>
+
+    <!-- Scan Status Banner -->
+    <div id="statusBanner" class="status-banner status-idle">
+      <span id="statusIcon">🛡️</span>
+      <span id="statusText">Ready to scan current webpage for PII</span>
+    </div>
+
+    <!-- PII Metrics Summary -->
+    <section class="metrics-section">
+      <div class="total-card">
+        <div class="total-count-box">
+          <span id="totalCount" class="total-number">0</span>
+          <span class="total-label">Sensitive Items Redacted</span>
+        </div>
+        <div class="privacy-seal">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Breakdown by PII Type -->
+      <div class="breakdown-grid">
+        <!-- Email -->
+        <div class="type-card type-email">
+          <div class="type-header">
+            <span class="type-icon">✉️</span>
+            <span class="type-name">Email</span>
+          </div>
+          <span id="countEmail" class="type-count">0</span>
+        </div>
+
+        <!-- Phone -->
+        <div class="type-card type-phone">
+          <div class="type-header">
+            <span class="type-icon">📱</span>
+            <span class="type-name">IN Phone</span>
+          </div>
+          <span id="countPhone" class="type-count">0</span>
+        </div>
+
+        <!-- Aadhaar -->
+        <div class="type-card type-aadhaar">
+          <div class="type-header">
+            <span class="type-icon">🪪</span>
+            <span class="type-name">Aadhaar</span>
+          </div>
+          <span id="countAadhaar" class="type-count">0</span>
+        </div>
+
+        <!-- Credit Card -->
+        <div class="type-card type-cc">
+          <div class="type-header">
+            <span class="type-icon">💳</span>
+            <span class="type-name">Credit Card</span>
+          </div>
+          <span id="countCC" class="type-count">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Controls & Options -->
+    <section class="controls-section">
+      <label class="toggle-control">
+        <input type="checkbox" id="revealToggle">
+        <span class="slider"></span>
+        <span class="toggle-label">Inspect Original Values (Jury Reveal)</span>
+      </label>
+      <button id="openTestPageBtn" class="btn-link">
+        🚀 Launch Demo Test Webpage
+      </button>
+    </section>
+
+    <!-- Footer Security Note -->
+    <footer class="popup-footer">
+      <p>Zero external API calls • Client-side JavaScript regex matcher • Manifest V3</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

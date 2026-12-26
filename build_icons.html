@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Extension Icon Generator</title>
+</head>
+<body>
+  <h2>Privacy Browser Agent - Icon Builder</h2>
+  <canvas id="c16" width="16" height="16"></canvas>
+  <canvas id="c32" width="32" height="32"></canvas>
+  <canvas id="c48" width="48" height="48"></canvas>
+  <canvas id="c128" width="128" height="128"></canvas>
+
+  <script>
+    function renderShield(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Clear
+      ctx.clearRect(0, 0, size, size);
+
+      // Shield shape
+      ctx.fillStyle = '#10b981'; // Emerald
+      ctx.beginPath();
+      ctx.moveTo(size * 0.5, size * 0.05);
+      ctx.lineTo(size * 0.9, size * 0.25);
+      ctx.lineTo(size * 0.9, size * 0.6);
+      ctx.quadraticCurveTo(size * 0.9, size * 0.9, size * 0.5, size * 0.98);
+      ctx.quadraticCurveTo(size * 0.1, size * 0.9, size * 0.1, size * 0.6);
+      ctx.lineTo(size * 0.1, size * 0.25);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lock body
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(size * 0.35, size * 0.45, size * 0.3, size * 0.3);
+
+      // Lock shackle
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(1.5, size * 0.08);
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.45, size * 0.12, Math.PI, 0);
+      ctx.stroke();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    const icons = {
+      16: renderShield('c16', 16),
+      32: renderShield('c32', 32),
+      48: renderShield('c48', 48),
+      128: renderShield('c128', 128)
+    };
+
+    window.ICONS_DATA = icons;
+    console.log('ICONS_GENERATED_SUCCESSFULLY');
+  </script>
+</body>
+</html>

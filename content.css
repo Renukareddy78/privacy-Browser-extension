@@ -1,0 +1,113 @@
+/* Privacy Browser Agent - Content Script CSS */
+
+.pba-redacted {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 2px 6px !important;
+  margin: 0 2px !important;
+  border-radius: 4px !important;
+  background: #090d16 !important;
+  color: #10b981 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  font-size: 0.88em !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  vertical-align: middle !important;
+  user-select: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+
+.pba-redacted:hover {
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.4) !important;
+  border-color: #10b981 !important;
+}
+
+.pba-mask-text {
+  font-family: monospace !important;
+  letter-spacing: 1px !important;
+  color: #10b981 !important;
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.6) !important;
+}
+
+.pba-type-tag {
+  font-size: 0.68em !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 1px 4px !important;
+  border-radius: 3px !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Color variations by PII type */
+.pba-badge-email {
+  border-color: rgba(59, 130, 246, 0.4) !important;
+}
+.pba-badge-email .pba-mask-text {
+  color: #60a5fa !important;
+  text-shadow: 0 0 5px rgba(96, 165, 250, 0.5) !important;
+}
+.pba-badge-email .pba-type-tag {
+  background: rgba(59, 130, 246, 0.25) !important;
+  color: #93c5fd !important;
+}
+
+.pba-badge-cc {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+.pba-badge-cc .pba-mask-text {
+  color: #f87171 !important;
+  text-shadow: 0 0 5px rgba(248, 113, 113, 0.5) !important;
+}
+.pba-badge-cc .pba-type-tag {
+  background: rgba(239, 68, 68, 0.25) !important;
+  color: #fca5a5 !important;
+}
+
+.pba-badge-aadhaar {
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+.pba-badge-aadhaar .pba-mask-text {
+  color: #fbbf24 !important;
+  text-shadow: 0 0 5px rgba(251, 191, 36, 0.5) !important;
+}
+.pba-badge-aadhaar .pba-type-tag {
+  background: rgba(245, 158, 11, 0.25) !important;
+  color: #fde68a !important;
+}
+
+.pba-badge-phone {
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+.pba-badge-phone .pba-mask-text {
+  color: #34d399 !important;
+  text-shadow: 0 0 5px rgba(52, 211, 153, 0.5) !important;
+}
+.pba-badge-phone .pba-type-tag {
+  background: rgba(16, 185, 129, 0.25) !important;
+  color: #a7f3d0 !important;
+}
+
+/* Reveal Mode for Jury Demo */
+body.pba-reveal-mode .pba-redacted {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: #ef4444 !important;
+}
+body.pba-reveal-mode .pba-mask-text::before {
+  content: attr(data-original-text);
+  color: #f87171 !important;
+  text-decoration: line-through !important;
+}
+
+/* Flagged Input Fields */
+input.pba-input-flagged, textarea.pba-input-flagged {
+  border: 2px solid #ef4444 !important;
+  background-color: rgba(239, 68, 68, 0.05) !important;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.3) !important;
+}
